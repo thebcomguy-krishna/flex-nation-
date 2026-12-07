@@ -1,0 +1,6 @@
+{
+  "name": "Flex Nation Club",
+  "description": "Flex Nation Club is a premier multi-floor strength, conditioning, combat studio, and recovery club in RT Nagar, Bengaluru. Built for strength, discipline, and progress.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
