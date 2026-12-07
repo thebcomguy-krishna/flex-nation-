@@ -23,6 +23,8 @@ export interface TrainerSlot {
   summary: string;
   focusAreas: string[];
   initials: string;
+  avatarImage: string;
+  avatarAlt: string;
   editableFields: {
     namePlaceholder: string;
     certificationPlaceholder: string;
@@ -124,6 +126,16 @@ export const NAV_ITEMS: NavItem[] = [
   { label: 'Memberships', href: '#memberships' },
   { label: 'Contact', href: '#contact' },
 ];
+
+export const WELCOME_POPUP_CONTENT = {
+  eyebrow: 'Welcome · Flex Nation Club',
+  headline: "Hi, I'm Krishna.",
+  message:
+    'Welcome to the Flex Nation Club website. Click below to step inside and explore the club.',
+  ctaLabel: 'Enter Site',
+  avatarImage: '/src/assets/images/krishna_cartoon_avatar_1796670393427.jpg',
+  avatarAlt: 'Stylized cartoon portrait of Krishna smiling warmly',
+} as const;
 
 export const HERO_CONTENT = {
   eyebrow: 'RT Nagar · Bengaluru · Multi-Floor Training Club',
@@ -255,6 +267,8 @@ export const TRAINER_SLOTS: TrainerSlot[] = [
       'Guides progressive barbell mechanics, load management, and structured strength cycles using evidence-based programming.',
     focusAreas: ['Barbell Mechanics', 'Strength Progression', 'Tailored Blueprints'],
     initials: 'SC',
+    avatarImage: '/src/assets/images/coach_strength_cartoon_1796671223894.jpg',
+    avatarAlt: 'Cartoon illustration of Flex Nation Club Head Strength and Conditioning Coach',
     editableFields: {
       namePlaceholder: 'Club Coach Profile — Name Configurable',
       certificationPlaceholder: 'Verified Certification & Experience',
@@ -269,6 +283,8 @@ export const TRAINER_SLOTS: TrainerSlot[] = [
       'Provides dedicated one-on-one coaching, body-composition planning, and accountability tailored to each member’s schedule.',
     focusAreas: ['1-on-1 Coaching', 'Body Transformation', 'Custom Fitness Plans'],
     initials: 'PT',
+    avatarImage: '/src/assets/images/coach_pt_cartoon_1796671221439.jpg',
+    avatarAlt: 'Cartoon illustration of Flex Nation Club Personal Training Specialist',
     editableFields: {
       namePlaceholder: 'Club Coach Profile — Name Configurable',
       certificationPlaceholder: 'Verified Certification & Experience',
@@ -283,6 +299,8 @@ export const TRAINER_SLOTS: TrainerSlot[] = [
       'Leads high-output combat conditioning, TRX suspension training, and functional movement sessions designed for real-world athleticism.',
     focusAreas: ['MMA Conditioning', 'TRX Suspension', 'Warrior Rhythm'],
     initials: 'CF',
+    avatarImage: '/src/assets/images/coach_combat_cartoon_1796671224294.jpg',
+    avatarAlt: 'Cartoon illustration of Flex Nation Club MMA, TRX and Functional Coach',
     editableFields: {
       namePlaceholder: 'Club Coach Profile — Name Configurable',
       certificationPlaceholder: 'Verified Certification & Experience',
@@ -297,6 +315,8 @@ export const TRAINER_SLOTS: TrainerSlot[] = [
       'Balances heavy training days with structured Yoga, mobility work, and studio conditioning to support longevity and holistic wellness.',
     focusAreas: ['Yoga Practice', 'Joint Mobility', 'Holistic Recovery'],
     initials: 'YM',
+    avatarImage: '/src/assets/images/coach_yoga_cartoon_1796671224398.jpg',
+    avatarAlt: 'Cartoon illustration of Flex Nation Club Yoga, Mobility and Studio Instructor',
     editableFields: {
       namePlaceholder: 'Club Coach Profile — Name Configurable',
       certificationPlaceholder: 'Verified Certification & Experience',

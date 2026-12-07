@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { TRAINER_SLOTS } from '../data/clubData';
 
@@ -6,6 +7,8 @@ interface TrainersSectionProps {
 }
 
 export function TrainersSection({ onEnquireCoaching }: TrainersSectionProps) {
+  const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
+
   return (
     <section
       id="trainers"
@@ -29,8 +32,8 @@ export function TrainersSection({ onEnquireCoaching }: TrainersSectionProps) {
           <div className="lg:col-span-5 lg:pb-1">
             <p className="text-sm leading-relaxed text-[#A1A19A] sm:text-base">
               Flex Nation Club is staffed by experienced, certified trainers applying
-              evidence-based training methods and one-on-one guidance. Individual coach
-              profiles below are ready for club names, credentials, and portraits.
+              evidence-based training methods and one-on-one guidance across strength,
+              personal training, combat conditioning, and yoga.
             </p>
           </div>
         </div>
@@ -39,26 +42,42 @@ export function TrainersSection({ onEnquireCoaching }: TrainersSectionProps) {
           {TRAINER_SLOTS.map((coach, idx) => (
             <article
               key={coach.id}
-              className="flex flex-col justify-between border border-white/10 bg-[#121215] transition-colors duration-200 hover:border-[#C9A96E]/50"
+              className="group flex flex-col justify-between border border-white/10 bg-[#121215] transition-colors duration-200 hover:border-[#C9A96E]/50"
             >
               <div>
-                {/* Architectural portrait slot (no fabricated photos or fake names) */}
-                <div className="relative flex aspect-[4/3] flex-col justify-between border-b border-white/10 bg-gradient-to-b from-[#1A1A1F] to-[#111114] p-6">
-                  <div className="flex items-center justify-between text-xs text-[#71716B]">
-                    <span className="tabular-nums">0{idx + 1}</span>
-                    <span>{coach.discipline}</span>
-                  </div>
+                {/* Stylized cartoon portrait frame matching club obsidian-bronze identity */}
+                <div className="relative aspect-square overflow-hidden border-b border-white/10 bg-[#111114]">
+                  {failedImages[coach.id] ? (
+                    <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-b from-[#1A1A1F] to-[#111114] p-6">
+                      <span
+                        aria-hidden="true"
+                        className="font-display text-6xl font-bold leading-none tracking-[0.06em] text-[#F5F5F0]/90"
+                      >
+                        {coach.initials}
+                      </span>
+                    </div>
+                  ) : (
+                    <img
+                      src={coach.avatarImage}
+                      alt={coach.avatarAlt}
+                      referrerPolicy="no-referrer"
+                      loading="lazy"
+                      decoding="async"
+                      onError={() =>
+                        setFailedImages((prev) => ({ ...prev, [coach.id]: true }))
+                      }
+                      className="h-full w-full object-cover object-top transition-transform duration-300 ease-out group-hover:scale-[1.03]"
+                    />
+                  )}
 
-                  <div className="flex items-end justify-between">
-                    <span
-                      aria-hidden="true"
-                      className="font-display text-6xl font-bold leading-none tracking-[0.06em] text-[#F5F5F0]/90"
-                    >
-                      {coach.initials}
-                    </span>
-                    <span className="max-w-[140px] text-right text-[11px] leading-snug text-[#71716B]">
-                      Coach portrait available on club profile update
-                    </span>
+                  {/* Subtle top scrim for clean unboxed discipline index */}
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-[#09090B]/85 via-[#09090B]/40 to-transparent"
+                  />
+                  <div className="absolute inset-x-0 top-0 flex items-center justify-between px-4 py-3 text-xs text-[#D4D4CE]">
+                    <span className="tabular-nums text-[#C9A96E]">0{idx + 1}</span>
+                    <span>{coach.discipline}</span>
                   </div>
                 </div>
 
